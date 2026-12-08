@@ -1,0 +1,142 @@
+================================================================================
+Stub prototypes
+================================================================================
+
+DEFINE STUB Example
+  #int open_file(char _in f[100]);
+  #int read_file(int _in fd, char _out l[100]);
+END DEFINE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (define_stub_block
+    (identifier)
+    (stub_code
+      (stub_call_signature
+        (expression
+          (identifier))
+        (expression
+          (identifier))
+        (stub_parameter
+          (expression
+            (identifier))
+          (mode_in)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))
+    (stub_code
+      (stub_call_signature
+        (expression
+          (identifier))
+        (expression
+          (identifier))
+        (stub_parameter
+          (expression
+            (identifier))
+          (mode_in)
+          (expression
+            (identifier)))
+        (stub_parameter
+          (expression
+            (identifier))
+          (mode_out)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))))
+
+================================================================================
+Stub global variables
+================================================================================
+
+DEFINE STUB Globals 5
+# int u;
+#uint32_t counter = 0;
+#char buffer[10];
+END DEFINE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (define_stub_block
+    (identifier)
+    (number)
+    (stub_code
+      (stub_variable
+        (expression
+          (identifier))
+        (expression
+          (identifier))))
+    (stub_code
+      (stub_variable
+        (expression
+          (identifier))
+        (expression
+          (assignment_expression
+            (expression
+              (identifier))
+            (expression
+              (number))))))
+    (stub_code
+      (stub_variable
+        (expression
+          (identifier))
+        (expression
+          (subscript_expression
+            (expression
+              (identifier))
+            (expression
+              (number))))))))
+
+================================================================================
+Stub function body
+================================================================================
+
+DEFINE STUB Example
+#int foo1 (int _in param1)
+#{
+# {int foo1_b ;
+# foo1_b = 10 ;}
+#}
+#
+END DEFINE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (define_stub_block
+    (identifier)
+    (stub_code
+      (stub_call_signature
+        (expression
+          (identifier))
+        (expression
+          (identifier))
+        (stub_parameter
+          (expression
+            (identifier))
+          (mode_in)
+          (expression
+            (identifier)))))
+    (native_code
+      (c_code))
+    (native_code
+      (c_code))
+    (stub_code
+      (stub_statement
+        (expression
+          (assignment_expression
+            (expression
+              (identifier))
+            (expression
+              (number)))))
+      (c_code))
+    (native_code
+      (c_code))
+    (native_code)))

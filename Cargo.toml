@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "ptuscript"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://githubcom/pierre-mollard/tree-sitter-ptuscript"
+repository = "https://github.com/pierre-mollard/tree-sitter-ptuscript"
 edition = "2021"
 autoexamples = false
 

@@ -97,3 +97,7 @@
 
 (stub_call_signature function: (expression) @function)
 (stub_parameter value: (expression) @variable.parameter)
+(stub_call_signature type: (expression) @type)
+(stub_parameter type: (expression) @type)
+(stub_variable type: (expression) @type)
+(stub_variable name: (expression) @variable)

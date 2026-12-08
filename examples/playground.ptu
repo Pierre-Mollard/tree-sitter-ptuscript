@@ -9,6 +9,6 @@ END IF
 
 ELEMENT
 
-VAR ksdjflsdjf
+VAR ksdjflsdjf, EV = 0
 
 END ELEMENT

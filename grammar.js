@@ -74,6 +74,7 @@ module.exports = grammar({
       optional(field('stub_dim', $.number)),
       repeat(choice(
         $.stub_code,
+        alias($._stub_native_code, $.native_code), // function bodies, braces
         $.comment_instruction,
         $.other_comment_instruction,
         $.ifelse_block,
@@ -332,14 +333,34 @@ module.exports = grammar({
 
     native_code: $ => prec(1, seq(
       field('marker', choice('#', '@')),
-      field('content', alias(/[^\r\n]*/, $.c_code)) 
+      field('content', alias(/[^\r\n]*/, $.c_code))
     )),
+
+    // Native line inside DEFINE STUB that is not a declaration (function body, braces).
+    // Its c_code token has the lowest lexical precedence, so a '#' line is first tried
+    // as a stub declaration, and any token that starts the next line ('#', END, --)
+    // wins over it. It starts at the first non-space so spaces stay skippable (else a
+    // competing identifier would include them); hence optional, for a bare '#'.
+    _stub_native_code: $ => prec(1, seq(
+      field('marker', choice('#', '@')),
+      optional(field('content', alias($._stub_c_code, $.c_code))),
+    )),
+    _stub_c_code: $ => token(prec(-1, /[^\s][^\r\n]*/)),
 
     stub_code: $ => prec(2, seq(
       field('marker', choice('#', '@')),
-      $.stub_call_signature,
+      choice($.stub_call_signature, $.stub_variable, $.stub_statement),
       optional(';'),
+      // Leftover C on the same line, e.g. the "}" closing a function body
+      optional(field('rest', alias($._stub_c_code, $.c_code))),
     )),
+    // Global variable replacing the real one: #int u; #char buf[10]; #int n = 0;
+    stub_variable: $ => seq(
+      field('type', $.expression),
+      field('name', $.expression),
+    ),
+    // Statement inside a stub function body: # foo1_b = 10 ;}
+    stub_statement: $ => field('statement', $.expression),
     stub_call_signature: $ => seq(
       optional(field('type', $.expression)),
       field('function', $.expression),
@@ -513,7 +534,7 @@ module.exports = grammar({
     identifier: $ => /[a-zA-Z_]\w*/,
     number: $ => choice(
       /0x[0-9a-fA-F]+/,
-      /(\d+(\.\d*)?([eE][+-]?\d+)?%?)/
+      /(\d+(\.\d+)?([eE][+-]?\d+)?%?)/ // no trailing dot: 0..10 is a range
     ),
     string: $ => /"([^"\\]|\\.)*"/,
     char_literal: $ => /'([^'\\]|\\.)'/,

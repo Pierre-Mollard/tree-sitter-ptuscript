@@ -1,0 +1,67 @@
+================================================================================
+VAR with ranges in subscripts
+================================================================================
+
+ELEMENT
+VAR Output.element3[0..10][0..10], init=0, ev=-1
+END ELEMENT
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (element_block
+    (var_instruction
+      (expression
+        (subscript_expression
+          (expression
+            (subscript_expression
+              (expression
+                (field_expression
+                  (expression
+                    (identifier))
+                  (identifier)))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (expression
+            (range_expression
+              (expression
+                (number))
+              (expression
+                (number))))))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (number)))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field
+            (expression
+              (unary_expression
+                (expression
+                  (number))))))))))
+
+================================================================================
+VAR with expected value only
+================================================================================
+
+ELEMENT
+VAR x, EV = 0
+END ELEMENT
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (element_block
+    (var_instruction
+      (expression
+        (identifier))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field
+            (expression
+              (number))))))))

@@ -2,7 +2,7 @@
   "name": "tree-sitter-ptuscript",
   "version": "0.1.0",
   "description": "Parser for the PTUScript language from RTRT",
-  "repository": "https://githubcom/pierre-mollard/tree-sitter-ptuscript",
+  "repository": "https://github.com/pierre-mollard/tree-sitter-ptuscript",
   "license": "MIT",
   "author": {
     "name": "Pierre Mollard",

@@ -261,6 +261,10 @@
           "named": true
         },
         {
+          "type": "native_code",
+          "named": true
+        },
+        {
           "type": "other_comment_instruction",
           "named": true
         },
@@ -961,7 +965,7 @@
     "fields": {
       "content": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "c_code",
@@ -1390,6 +1394,16 @@
             "named": false
           }
         ]
+      },
+      "rest": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "c_code",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -1398,6 +1412,14 @@
       "types": [
         {
           "type": "stub_call_signature",
+          "named": true
+        },
+        {
+          "type": "stub_statement",
+          "named": true
+        },
+        {
+          "type": "stub_variable",
           "named": true
         }
       ]
@@ -1486,6 +1508,48 @@
         ]
       },
       "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "stub_statement",
+    "named": true,
+    "fields": {
+      "statement": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "stub_variable",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "type": {
         "multiple": false,
         "required": true,
         "types": [

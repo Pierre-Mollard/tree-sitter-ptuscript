@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-ptuscript
         VERSION "0.1.0"
         DESCRIPTION "Parser for the PTUScript language from RTRT"
-        HOMEPAGE_URL "https://githubcom/pierre-mollard/tree-sitter-ptuscript"
+        HOMEPAGE_URL "https://github.com/pierre-mollard/tree-sitter-ptuscript"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

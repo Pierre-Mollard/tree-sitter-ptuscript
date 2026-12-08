@@ -19,7 +19,7 @@ license.text = "MIT"
 readme = "README.md"
 
 [project.urls]
-Homepage = "https://githubcom/pierre-mollard/tree-sitter-ptuscript"
+Homepage = "https://github.com/pierre-mollard/tree-sitter-ptuscript"
 
 [project.optional-dependencies]
 core = ["tree-sitter~=0.24"]

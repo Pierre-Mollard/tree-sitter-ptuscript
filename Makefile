@@ -3,7 +3,7 @@ $(error Windows is not supported)
 endif
 
 LANGUAGE_NAME := tree-sitter-ptuscript
-HOMEPAGE_URL := https://githubcom/pierre-mollard/tree-sitter-ptuscript
+HOMEPAGE_URL := https://github.com/pierre-mollard/tree-sitter-ptuscript
 VERSION := 0.1.0
 
 # repository

@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	tree_sitter "github.com/tree-sitter/go-tree-sitter"
-	tree_sitter_ptuscript "githubcom/pierre-mollard/tree-sitter-ptuscript/bindings/go"
+	tree_sitter_ptuscript "github.com/pierre-mollard/tree-sitter-ptuscript/bindings/go"
 )
 
 func TestCanLoadGrammar(t *testing.T) {

@@ -1,4 +1,4 @@
-module githubcom/pierre-mollard/tree-sitter-ptuscript
+module github.com/pierre-mollard/tree-sitter-ptuscript
 
 go 1.22
 
