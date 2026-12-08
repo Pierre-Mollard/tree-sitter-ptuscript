@@ -11,8 +11,8 @@
 "STUB"              @keyword.function
 (test_block    test_name: (identifier) @constant.builtin)
 
-"HEADER"            @preproc
-"BEGIN"             @preproc
+"HEADER"            @keyword.directive
+"BEGIN"             @keyword.directive
 
 "DEFINE"            @keyword.macro
 
@@ -95,9 +95,33 @@
 (field_expression field: (identifier) @property)
 (var_instruction variable: (expression) @variable)
 
-(stub_call_signature function: (expression) @function)
+(stub_call_signature function: (identifier) @function)
 (stub_parameter value: (expression) @variable.parameter)
-(stub_call_signature type: (expression) @type)
-(stub_parameter type: (expression) @type)
-(stub_variable type: (expression) @type)
-(stub_variable name: (expression) @variable)
+(c_type) @type
+(c_type "@" @type.qualifier)
+(stub_variable name: (declarator) @variable)
+
+; STUB <function> calls
+(stub_instruction stub_name: (identifier) @module)
+(stub_instruction function_name: (identifier) @function.call)
+(call_range) @number
+
+"USE"               @keyword.import
+"INCLUDE"           @keyword.import
+"CODE"              @keyword.import
+"PTU"               @keyword.import
+"FORMAT"            @keyword
+"DELTA"             @type.qualifier
+"CAST"              @type.qualifier
+(nil)               @constant.builtin
+
+(header_instruction arguments: (header_arguments) @string)
+(format_instruction format: (format_spec) @string.special)
+(include_instruction path: (path_value) @string.special.path)
+(ifelse_block condition: (identifier) @constant.macro)
+(use_instruction name: (identifier) @string.documentation)
+(named_value name: (expression (identifier) @property))
+
+; Pseudo-variables I, I1, J, J2... (current index / subtest number)
+((identifier) @variable.builtin
+  (#match? @variable.builtin "^[IJ][0-9]*$"))

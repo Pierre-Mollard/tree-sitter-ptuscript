@@ -1,10 +1,6 @@
 ; queries/ptuscript/injections.scm
 
-; 1. Target the alias 'c_code' directly
+; Native C: '#' / '@' lines, and leftover C after a DEFINE STUB declaration ("}").
+; One pattern only: native_code content is this same c_code node.
 ((c_code) @injection.content
- (#set! injection.language "c"))
-
-; OR 2. Target the parent structure (safer if alias is hidden)
-((native_code
-   content: (_) @injection.content)
  (#set! injection.language "c"))

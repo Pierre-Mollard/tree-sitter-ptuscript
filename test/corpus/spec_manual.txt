@@ -1,0 +1,2265 @@
+================================================================================
+HEADER and numeric identifiers (p.129, 141)
+================================================================================
+
+HEADER histo, 01a, 01a
+BEGIN
+SERVICE COMPUTE_HISTO
+TEST 1
+FAMILY nominal
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_instruction
+    (header_arguments))
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier)))))
+
+================================================================================
+HEADER argument variants (p.141)
+================================================================================
+
+HEADER
+HEADER histo
+HEADER histo, $MODULE_VERSION, $TEST_VERSION
+HEADER my-module, v1.2-beta, 2003.1
+begin
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_instruction)
+  (header_instruction
+    (header_arguments))
+  (header_instruction
+    (header_arguments))
+  (header_instruction
+    (header_arguments))
+  (begin_instruction))
+
+================================================================================
+COMMENT (p.132)
+================================================================================
+
+BEGIN
+COMMENT
+COMMENT histogram computation for a black image
+SERVICE S
+COMMENT service header comment
+TEST 1
+FAMILY nominal
+COMMENT histogram computation for a black image
+ELEMENT
+COMMENT element comment
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (comment_instruction
+    (rest_of_line))
+  (comment_instruction
+    (rest_of_line))
+  (service_block
+    (identifier)
+    (comment_instruction
+      (rest_of_line))
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier))
+      (comment_instruction
+        (rest_of_line))
+      (element_block
+        (comment_instruction
+          (rest_of_line))))))
+
+================================================================================
+DEFINE STUB (p.133-134, 151)
+================================================================================
+
+BEGIN
+DEFINE STUB Example
+  #int open_file(char _in f[100]);
+  #int create_file(char _in f[100]);
+  #int read_file(int _in fd, char _out l[100]);
+  #int write_file(int fd, char _in l[100]);
+  #int close_file(int fd);
+END DEFINE
+
+DEFINE STUB Example
+#int foo1 (int _in param1)
+#{
+# {int foo1_b ;
+# foo1_b = 10 ;}
+#}
+END DEFINE
+
+DEFINE STUB Example 20
+#void ConstParam (@const int _in *a);
+#unsigned long get_size(const char _in *name, struct buf _inout *b, int _no flags);
+#static unsigned int counter;
+#void reset(void);
+END DEFINE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (define_stub_block
+    (identifier)
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_in)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_in)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_in)
+          (expression
+            (identifier)))
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_out)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (expression
+            (identifier)))
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_in)
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number)))))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (expression
+            (identifier))))))
+  (define_stub_block
+    (identifier)
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_in)
+          (expression
+            (identifier)))))
+    (native_code
+      (c_code))
+    (native_code
+      (c_code))
+    (stub_code
+      (stub_statement
+        (expression
+          (assignment_expression
+            (expression
+              (identifier))
+            (expression
+              (number)))))
+      (c_code))
+    (native_code
+      (c_code)))
+  (define_stub_block
+    (identifier)
+    (number)
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier)
+            (identifier))
+          (mode_in)
+          (expression
+            (unary_expression
+              (expression
+                (identifier)))))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier)
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (c_type
+            (identifier)
+            (identifier))
+          (mode_in)
+          (expression
+            (unary_expression
+              (expression
+                (identifier)))))
+        (stub_parameter
+          (c_type
+            (identifier)
+            (identifier))
+          (mode_inout)
+          (expression
+            (unary_expression
+              (expression
+                (identifier)))))
+        (stub_parameter
+          (c_type
+            (identifier))
+          (mode_no)
+          (expression
+            (identifier)))))
+    (stub_code
+      (stub_variable
+        (c_type
+          (identifier)
+          (identifier)
+          (identifier))
+        (declarator
+          (identifier))))
+    (stub_code
+      (stub_call_signature
+        (c_type
+          (identifier))
+        (identifier)
+        (stub_parameter
+          (expression
+            (identifier)))))))
+
+================================================================================
+ELEMENT (p.135)
+================================================================================
+
+BEGIN
+SERVICE COMPUTE_HISTO
+TEST 1
+FAMILY nominal
+ELEMENT
+VAR x1, init = 0, ev = init
+VAR x2, init = SIZE_IMAGE-1, ev = init
+VAR y1, init = 0, ev = init
+VAR y2, init = SIZE_IMAGE-1, ev = init
+ARRAY image, init = 0, ev = init
+VAR histo[0], init = 0, ev = SIZE_IMAGE*SIZE_IMAGE
+ARRAY histo[1..SIZE_HISTO-1], init = 0, ev = 0
+VAR status, init ==, ev = 0
+#status = compute_histo(x1,y1,x2,y2,histo);
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier))
+      (element_block
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (array_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier))))))))
+        (array_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (binary_expression
+                      (expression
+                        (identifier))
+                      (expression
+                        (number))))))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_reference))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (native_code
+          (c_code))))))
+
+================================================================================
+ENVIRONMENT and USE (p.137, 155-156)
+================================================================================
+
+BEGIN
+ENVIRONMENT compute_histo
+ VAR x1, init = 0, ev = init
+ VAR x2, init = SIZE_IMAGE-1, ev = init
+ VAR y1, init = 0, ev = init
+ VAR y2, init = SIZE_IMAGE-1, ev = init
+ ARRAY histo, init = 0, ev = 0
+ VAR status, init ==, ev = 0
+END ENVIRONMENT
+USE compute_histo
+ENVIRONMENT with_params(size, value)
+ VAR x, init = size, ev = value
+ FORMAT x = #h
+ STUB open_file ("f")3
+END ENVIRONMENT
+USE with_params(SIZE_IMAGE - 1, f(2) * 3)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (environment_block
+    (identifier)
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (number)))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field))))
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number)))))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field))))
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (number)))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field))))
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number)))))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field))))
+    (array_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (number)))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field
+            (expression
+              (number))))))
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_reference))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field
+            (expression
+              (number)))))))
+  (use_instruction
+    (identifier))
+  (environment_block
+    (identifier)
+    (identifier)
+    (identifier)
+    (var_instruction
+      (expression
+        (identifier))
+      (init_spec
+        (init_equal
+          (init_exp_field
+            (expression
+              (identifier)))))
+      (expected_spec
+        (expec_exp
+          (expec_exp_field
+            (expression
+              (identifier))))))
+    (format_instruction
+      (lvalue
+        (identifier))
+      (format_spec))
+    (stub_instruction
+      (identifier)
+      (stub_call
+        (expression
+          (string))
+        (expression
+          (number)))))
+  (use_instruction
+    (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (number))))
+    (expression
+      (binary_expression
+        (expression
+          (call_expression
+            (expression
+              (identifier))
+            (expression
+              (number))))
+        (expression
+          (number))))))
+
+================================================================================
+FAMILY (p.138)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+FAMILY nominal
+END TEST
+TEST 2
+FAMILY nominal, structural, robustness
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier)))
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+================================================================================
+FORMAT (p.139-140)
+================================================================================
+
+BEGIN
+#char x;
+#typedef char *pointer;
+#pointer p;
+#char t[10]
+FORMAT x = int
+FORMAT pointer = void-- modifies p
+FORMAT t = int[]
+FORMAT x = int#h8 -- display in hexa, only 8 bits
+FORMAT y = #b -- display in binary without
+ -- modifying the type
+FORMAT z = short#u -- display in unsigned decimal
+FORMAT f1 = #f -- displays by example 3.670000
+FORMAT f1 = #f4 -- displays by example 3.6700
+FORMAT f1 = #e4 -- displays by example 0.36700E1
+FORMAT s.field = #d
+FORMAT p = unsigned char*
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (native_code
+    (c_code))
+  (native_code
+    (c_code))
+  (native_code
+    (c_code))
+  (native_code
+    (c_code))
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec))
+  (other_comment_instruction)
+  (format_instruction
+    (lvalue
+      (identifier)
+      (identifier))
+    (format_spec))
+  (format_instruction
+    (lvalue
+      (identifier))
+    (format_spec)))
+
+================================================================================
+IF ELSE END IF (p.142-143)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+IF test_on_target
+ VAR register, init == , ev = 0
+ELSE
+ VAR register, init = 0 , ev = 0
+END IF
+IF on_target, on_simulator
+ #x = 1;
+END IF
+END ELEMENT
+END TEST
+END SERVICE
+IF HOST
+INCLUDE CODE host_stubs.c
+END IF
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (ifelse_block
+          (identifier)
+          (block
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_reference))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (expression
+                      (number)))))))
+          (block
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_equal
+                  (init_exp_field
+                    (expression
+                      (number)))))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (expression
+                      (number))))))))
+        (ifelse_block
+          (identifier)
+          (identifier)
+          (block
+            (native_code
+              (c_code)))))))
+  (ifelse_block
+    (identifier)
+    (block
+      (include_instruction
+        (path_value)))))
+
+================================================================================
+INCLUDE (p.144)
+================================================================================
+
+INCLUDE CODE file1.c
+INCLUDE CODE ../file2.c
+INCLUDE PTU /usr/foo/test/file3.ptu
+INCLUDE CODE "dir with space/file-4.c"
+INCLUDE PTU C:\tests\my-file.ptu
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (include_instruction
+    (path_value))
+  (include_instruction
+    (path_value))
+  (include_instruction
+    (path_value))
+  (include_instruction
+    (path_value
+      (string)))
+  (include_instruction
+    (path_value)))
+
+================================================================================
+INITIALIZATION and TERMINATION (p.145, 153)
+================================================================================
+
+BEGIN
+INITIALIZATION
+#init_target();
+@setup();
+END INITIALIZATION
+TERMINATION
+#close_target();
+END TERMINATION
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (init_block
+    (native_code
+      (c_code))
+    (native_code
+      (c_code)))
+  (termination_block
+    (native_code
+      (c_code))))
+
+================================================================================
+NEXT_TEST and TEST LOOP (p.146, 154)
+================================================================================
+
+BEGIN
+SERVICE COMPUTE_HISTO
+# int x1, x2, y1, y2 ;
+# int status ;
+# T_HISTO histo;
+ TEST 1 LOOP 3
+ FAMILY nominal
+ ELEMENT
+ END ELEMENT
+ NEXT_TEST LOOP 2
+ ELEMENT
+ END ELEMENT
+ NEXT_TEST
+ ELEMENT
+ END ELEMENT
+ END TEST
+ TEST 2 LOOP NB_ITER * 2
+ END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (native_code
+      (c_code))
+    (native_code
+      (c_code))
+    (native_code
+      (c_code))
+    (test_block
+      (identifier)
+      (expression
+        (number))
+      (family_instruction
+        (identifier))
+      (element_block)
+      (next_test_instruction
+        (expression
+          (number)))
+      (element_block)
+      (next_test_instruction)
+      (element_block))
+    (test_block
+      (identifier)
+      (expression
+        (binary_expression
+          (expression
+            (identifier))
+          (expression
+            (number)))))))
+
+================================================================================
+SIMUL ELSE_SIMUL END SIMUL (p.148-149)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+SIMUL
+ #x = 0;
+ELSE_SIMUL
+ #x = (type_x *) malloc ( sizeof(*x) );
+END SIMUL
+SIMUL
+VAR x , INIT = 0 , EV = 1
+VAR p , INIT = NIL , EV = NONIL
+ELSE_SIMUL
+VAR x , INIT = 0 , EV = 0
+VAR p , INIT = NIL , EV = NIL
+END SIMUL
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (simul_block
+          (block
+            (native_code
+              (c_code)))
+          (block
+            (native_code
+              (c_code))))
+        (simul_block
+          (block
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_equal
+                  (init_exp_field
+                    (expression
+                      (number)))))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (expression
+                      (number))))))
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_equal
+                  (init_exp_field
+                    (nil))))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (nil))))))
+          (block
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_equal
+                  (init_exp_field
+                    (expression
+                      (number)))))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (expression
+                      (number))))))
+            (var_instruction
+              (expression
+                (identifier))
+              (init_spec
+                (init_equal
+                  (init_exp_field
+                    (nil))))
+              (expected_spec
+                (expec_exp
+                  (expec_exp_field
+                    (nil)))))))))))
+
+================================================================================
+STUB calls (p.150-152)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+STUB open_file ("file1")3
+STUB create_file ("file2")4
+STUB read_file (3,"line 1")1, (3,"line 2")1, (3,"")0
+STUB write_file (4,"line 1")1, (4,"line 2")1
+STUB close_file 1=>(3)1,2=>(4)1
+STUB Example.close_file 1..3=>(3)1, others=>(4)0
+STUB swap ((1,2), NIL)
+STUB fill ({1, 2, 3})
+STUB reset ()
+STUB get ('a', 'string')J*2
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (expression
+              (string))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (expression
+              (string))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (expression
+              (number))
+            (expression
+              (string))
+            (expression
+              (number)))
+          (stub_call
+            (expression
+              (number))
+            (expression
+              (string))
+            (expression
+              (number)))
+          (stub_call
+            (expression
+              (number))
+            (expression
+              (string))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (expression
+              (number))
+            (expression
+              (string))
+            (expression
+              (number)))
+          (stub_call
+            (expression
+              (number))
+            (expression
+              (string))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (call_range
+              (number))
+            (expression
+              (number))
+            (expression
+              (number)))
+          (stub_call
+            (call_range
+              (number))
+            (expression
+              (number))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (identifier)
+          (stub_call
+            (call_range
+              (number)
+              (number))
+            (expression
+              (number))
+            (expression
+              (number)))
+          (stub_call
+            (call_range)
+            (expression
+              (number))
+            (expression
+              (number))))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (inout_value
+              (expression
+                (number))
+              (expression
+                (number)))
+            (nil)))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (value_list
+              (expression
+                (number))
+              (expression
+                (number))
+              (expression
+                (number)))))
+        (stub_instruction
+          (identifier)
+          (stub_call))
+        (stub_instruction
+          (identifier)
+          (stub_call
+            (expression
+              (string))
+            (expression
+              (string))
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number))))))))))
+
+================================================================================
+VAR variable parameter (p.159)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+VAR x, init = 0, ev = 0
+VAR y[4], init = 0, ev = 0
+VAR z.field, init = 0, ev = 0
+VAR p->value, init = 0, ev = 0
+ARRAY y[0..100], init = 0, ev = 0
+ARRAY y, init = 0, ev = 0
+STR z, init = 0, ev = 0
+STR *p, init = 0, ev = 0
+VAR m[0..9][2..3], init = 0, ev = 0
+VAR f(x), ev = 3
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (array_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (array_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (unary_expression
+              (expression
+                (identifier))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (subscript_expression
+                  (expression
+                    (identifier))
+                  (expression
+                    (range_expression
+                      (expression
+                        (number))
+                      (expression
+                        (number))))))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (call_expression
+              (expression
+                (identifier))
+              (expression
+                (identifier))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))))))
+
+================================================================================
+VAR initialization parameter (p.160-162)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+VAR x, INIT = pi/4-1, EV = 0
+VAR y[4], INIT IN { 0, 1, 2, 3 }, EV = 0
+VAR y[5], INIT(y[4]) WITH { 10, 11, 12, 13 }, EV = 0
+VAR z.field, INIT FROM 0 TO 100 NB_RANDOM 3, EV = 0
+VAR z.field, INIT FROM 0 TO 100 NB_RANDOM 3 + BOUNDS, EV = 0
+VAR z.field, INIT FROM 0 TO 100 STEP 10, EV = 0
+VAR z.field, INIT FROM 0.5 TO 1.5 NB_TIMES 5, EV = 0
+VAR z.field, INIT FROM 0 TO 100, EV = 0
+VAR p->value, INIT ==, EV = 0
+VAR p->value, INIT == 5, EV = INIT
+ARRAY y[0..100], INIT = sin(I), EV = 0
+ARRAY y, INIT = {50=>10,others=>0}, EV = 0
+ARRAY y, INIT = {1..3 => 1, 7 => 2, OTHERS => 0}, EV = 0
+STR z, INIT = {0, "", NIL}, EV = 0
+STR *p, INIT = {value=>4.9, valid=>1}, EV = 0
+STR z, INIT = {1,,3}, EV = 0
+STR z, INIT = [a => 1, b => 2], EV = 0
+VAR x, INIT IN { {1,2}, {3,4} }, EV = 0
+VAR x, INIT = 0FFH, EV = 0101B
+VAR x, INIT = 'abc' + "def", EV = 0
+VAR x, INIT = (int) y + (unsigned char) z, EV = 0
+VAR x, INIT = a << 2 | b >> 1, EV = 0
+VAR x, INIT = I1 + J2, EV = 0
+VAR x, INIT = CONST_VALUE, EV = 0
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (number))))
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_in
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_with
+              (expression
+                (subscript_expression
+                  (expression
+                    (identifier))
+                  (expression
+                    (number))))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_from
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (expression
+                (number))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_from
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (expression
+                (number))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_from
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_from
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))
+              (expression
+                (number))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_from
+              (init_exp_field
+                (expression
+                  (number)))
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_reference))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_reference
+              (expression
+                (number))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field))))
+        (array_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (call_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (array_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (value_list
+                  (named_value
+                    (expression
+                      (number))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (array_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (value_list
+                  (named_value
+                    (expression
+                      (range_expression
+                        (expression
+                          (number))
+                        (expression
+                          (number))))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (number))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (value_list
+                  (expression
+                    (number))
+                  (expression
+                    (string))
+                  (nil)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (unary_expression
+              (expression
+                (identifier))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (value_list
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (value_list
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (str_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (field_list
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_in
+              (init_exp_field
+                (value_list
+                  (expression
+                    (number))
+                  (expression
+                    (number))))
+              (init_exp_field
+                (value_list
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (string))
+                    (expression
+                      (string)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (cast_expression
+                        (type_name
+                          (identifier))
+                        (expression
+                          (identifier))))
+                    (expression
+                      (cast_expression
+                        (type_name
+                          (identifier)
+                          (identifier))
+                        (expression
+                          (identifier)))))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (number))))
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (number)))))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier)))))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (identifier)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))))))
+
+================================================================================
+VAR expected parameter (p.163-165)
+================================================================================
+
+BEGIN
+SERVICE S
+TEST 1
+ELEMENT
+VAR x, init = 0, EV = pi/4-1
+VAR y[4], init = 0, EV IN { 0, 1, 2, 3 }
+VAR y[5], init = 0, EV(y[4]) IN { 10, 11, 12, 13 }
+VAR z.field, init = 0, MIN = 0, MAX = 100
+VAR p->value, init = 0, EV ==
+ARRAY y[0..100], init = 0, EV = cos(I)
+ARRAY y, init = 0, EV = {50=>10,others=>0}
+STR z, init = 0, EV = {0, "", NIL}
+STR *p, init = 0, EV = {value=>4.9, valid=>1}
+VAR x, init = 0, EV = 10, DELTA = 0.5
+VAR x, init = 0, EV = 10, DELTA = 5%
+VAR p, init = NIL, EV = NONIL
+VAR p, init = NIL, EV = CAST NONIL
+VAR p, init = CAST NIL, EV = CAST NIL
+VAR s, init = "abc", MIN = "aaa", MAX = "zzz"
+VAR x, EV = 3
+VAR x, init = 0, ev = 0 -- trailing comment
+END ELEMENT
+END TEST
+END SERVICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (test_block
+      (identifier)
+      (element_block
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (binary_expression
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (number))))
+                    (expression
+                      (number))))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_in
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_var_in
+              (expression
+                (subscript_expression
+                  (expression
+                    (identifier))
+                  (expression
+                    (number))))
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_bounds
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (field_expression
+              (expression
+                (identifier))
+              (identifier)))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_reference)))
+        (array_instruction
+          (expression
+            (subscript_expression
+              (expression
+                (identifier))
+              (expression
+                (range_expression
+                  (expression
+                    (number))
+                  (expression
+                    (number))))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (call_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier))))))))
+        (array_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (value_list
+                  (named_value
+                    (expression
+                      (number))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (number))))))))
+        (str_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (value_list
+                  (expression
+                    (number))
+                  (expression
+                    (string))
+                  (nil))))))
+        (str_instruction
+          (expression
+            (unary_expression
+              (expression
+                (identifier))))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (value_list
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number)))
+                  (named_value
+                    (expression
+                      (identifier))
+                    (expression
+                      (number))))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_delta
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expression
+                (number)))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_delta
+              (expec_exp_field
+                (expression
+                  (number)))
+              (expression
+                (number)))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (nil))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (nil)))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (nil))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (nil)))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (nil))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (nil)))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (string)))))
+          (expected_spec
+            (expec_bounds
+              (expec_exp_field
+                (expression
+                  (string)))
+              (expec_exp_field
+                (expression
+                  (string))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))
+        (other_comment_instruction)))))
+
+================================================================================
+Comments and case insensitive keywords (p.130, 158)
+================================================================================
+
+-- full line comment
+++ other comment style
+header m, 1, 2
+begin
+service s -- trailing on service
+test 1
+family nominal
+element
+var x, init = 0, ev = 0
+end element
+end test
+end service
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (other_comment_instruction)
+  (other_comment_instruction)
+  (header_instruction
+    (header_arguments))
+  (begin_instruction)
+  (service_block
+    (identifier)
+    (other_comment_instruction)
+    (test_block
+      (identifier)
+      (family_instruction
+        (identifier))
+      (element_block
+        (var_instruction
+          (expression
+            (identifier))
+          (init_spec
+            (init_equal
+              (init_exp_field
+                (expression
+                  (number)))))
+          (expected_spec
+            (expec_exp
+              (expec_exp_field
+                (expression
+                  (number))))))))))

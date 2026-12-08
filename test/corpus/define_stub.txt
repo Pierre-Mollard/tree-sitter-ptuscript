@@ -14,12 +14,11 @@ END DEFINE
     (identifier)
     (stub_code
       (stub_call_signature
-        (expression
+        (c_type
           (identifier))
-        (expression
-          (identifier))
+        (identifier)
         (stub_parameter
-          (expression
+          (c_type
             (identifier))
           (mode_in)
           (expression
@@ -30,18 +29,17 @@ END DEFINE
                 (number)))))))
     (stub_code
       (stub_call_signature
-        (expression
+        (c_type
           (identifier))
-        (expression
-          (identifier))
+        (identifier)
         (stub_parameter
-          (expression
+          (c_type
             (identifier))
           (mode_in)
           (expression
             (identifier)))
         (stub_parameter
-          (expression
+          (c_type
             (identifier))
           (mode_out)
           (expression
@@ -69,30 +67,27 @@ END DEFINE
     (number)
     (stub_code
       (stub_variable
-        (expression
+        (c_type
           (identifier))
-        (expression
+        (declarator
           (identifier))))
     (stub_code
       (stub_variable
-        (expression
+        (c_type
+          (identifier))
+        (declarator
           (identifier))
         (expression
-          (assignment_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))))
+          (number))))
     (stub_code
       (stub_variable
-        (expression
+        (c_type
           (identifier))
-        (expression
-          (subscript_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))))))
+        (declarator
+          (declarator
+            (identifier))
+          (expression
+            (number)))))))
 
 ================================================================================
 Stub function body
@@ -114,12 +109,11 @@ END DEFINE
     (identifier)
     (stub_code
       (stub_call_signature
-        (expression
+        (c_type
           (identifier))
-        (expression
-          (identifier))
+        (identifier)
         (stub_parameter
-          (expression
+          (c_type
             (identifier))
           (mode_in)
           (expression
